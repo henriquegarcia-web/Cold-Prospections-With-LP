@@ -1,0 +1,55 @@
+/* Design tokens synced with ../DESIGN.md */
+:root {
+  /* Colors */
+  --color-navy: #0A2463;
+  --color-primary: #1457D9;
+  --color-primary-strong: #0D3FA8;
+  --color-sky: #2BA3F0;
+  --color-ice: #EEF6FF;
+  --color-ice-strong: #DCEBFF;
+  --color-surface: #FFFFFF;
+  --color-ink: #0B1A3A;
+  --color-ink-muted: #4A5B7A;
+  --color-line: #D3E2F7;
+  --color-whatsapp: #13874A;
+  --color-whatsapp-strong: #0F6E3C;
+
+  /* Typography */
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-body: "Barlow", system-ui, sans-serif;
+  --font-script: "Kaushan Script", cursive;
+  --fs-body: 1.0625rem;
+  --fs-small: 0.9375rem;
+  --fs-h3: 1.25rem;
+  --fs-h2: clamp(2.25rem, 4.5vw + 0.5rem, 3.75rem);
+  --fs-h1: clamp(2.75rem, 6vw + 0.5rem, 5.5rem);
+
+  /* Spacing */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 7rem;
+
+  /* Shape */
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 28px;
+  --radius-full: 999px;
+
+  /* Elevation */
+  --shadow-sm: 0 2px 8px rgba(20, 87, 217, 0.08);
+  --shadow-md: 0 12px 32px rgba(20, 87, 217, 0.12);
+  --shadow-lg: 0 24px 60px rgba(10, 36, 99, 0.16);
+
+  /* Motion */
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration: 0.6s;
+
+  /* Layout */
+  --container: 1200px;
+  --header-h: 84px;
+}
