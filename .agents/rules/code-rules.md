@@ -1,6 +1,6 @@
 ---
 name: code-rules
-version: 1.0.0
+version: 1.1.0
 priority: P0
 trigger: model_decision
 description: Apply when writing, building, refactoring, or fixing code — project-type agent routing, the Socratic Gate, Plan Mode phases, and the final checklist/scripts. Skip for pure questions or text-only responses.
@@ -14,12 +14,14 @@ description: Apply when writing, building, refactoring, or fixing code — proje
 
 ## 📱 Project Type Routing
 
-| Project Type                           | Primary Agent         | Skills                        |
-| -------------------------------------- | --------------------- | ----------------------------- |
-| **MOBILE** (iOS, Android, RN, Flutter) | `mobile-developer`    | mobile-design                 |
-| **WEB** (Next.js, React web)           | `frontend-specialist` | frontend-design               |
-| **BACKEND** (API, server, DB)          | `backend-specialist`  | api-patterns, database-design |
+| Project Type                                      | Primary Agent         | Skills                                           |
+| ------------------------------------------------- | --------------------- | ------------------------------------------------ |
+| **STATIC WEBSITE (Default)** (HTML5, CSS3, Vanilla JS in `<site-slug>/`) | `frontend-specialist` | frontend-design, design-spec, web-design-guidelines |
+| **WEB APP** (Only if user explicitly requests React/Next.js/etc.) | `frontend-specialist` | frontend-design, frontend-architecture           |
+| **MOBILE** (iOS, Android, RN, Flutter)            | `mobile-developer`    | mobile-design                                    |
+| **BACKEND** (API, server, DB)                     | `backend-specialist`  | api-patterns, database-design                    |
 
+> 🔴 **Workspace Default (`workspace-sites.md`):** Every website in this workspace lives in its own `<site-slug>/` folder and uses **pure HTML5, CSS3, and Vanilla JS** (modular structure: `index.html`, `DESIGN.md`, `css/{tokens,styles}.css`, `js/{main.js,modules/}`, `assets/{images,icons,fonts}/`). No frameworks or build steps unless explicitly requested.
 > 🔴 **Mobile + frontend-specialist = WRONG.** Mobile = mobile-developer ONLY.
 
 ---
@@ -47,10 +49,10 @@ description: Apply when writing, building, refactoring, or fixing code — proje
 
 ## 🏁 Plan Mode (4-Phase)
 
-1. ANALYSIS → Research, questions
-2. PLANNING → `{task-slug}.md`, task breakdown
-3. SOLUTIONING → Architecture, design (NO CODE!)
-4. IMPLEMENTATION → Code + tests
+1. ANALYSIS → Resolve target `<site-slug>/`, research, Socratic questions
+2. PLANNING → `.agents/plans/{site-slug}-{task-slug}.md`, task breakdown (outside site folders)
+3. SOLUTIONING → Architecture, `<site-slug>/DESIGN.md` (NO UI CODE YET!)
+4. IMPLEMENTATION → Modular HTML/CSS/JS inside `<site-slug>/` + verification
 
 ---
 
@@ -58,10 +60,10 @@ description: Apply when writing, building, refactoring, or fixing code — proje
 
 **Trigger:** When the user says "run the final checks", "final checks", "run all the tests", or similar phrases.
 
-| Task Stage       | Command                                            | Purpose                        |
-| ---------------- | -------------------------------------------------- | ------------------------------ |
-| **Manual Audit** | `python .agents/scripts/checklist.py .`             | Priority-based project audit   |
-| **Pre-Deploy**   | `python .agents/scripts/checklist.py . --url <URL>` | Full Suite + Performance + E2E |
+| Task Stage       | Command                                                        | Purpose                        |
+| ---------------- | -------------------------------------------------------------- | ------------------------------ |
+| **Manual Audit** | `python .agents/scripts/checklist.py <site-slug>`              | Priority-based website audit   |
+| **Pre-Deploy**   | `python .agents/scripts/checklist.py <site-slug> --url <URL>`  | Full Suite + Performance + E2E |
 
 **Priority Execution Order:**
 

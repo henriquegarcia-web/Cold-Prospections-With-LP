@@ -2,24 +2,29 @@
 
 > Analyze user requests to determine project type and template.
 
+## Workspace Override (HIGHEST PRIORITY)
+
+> 🔴 Per `.agents/rules/workspace-sites.md`, **every website, landing page, institutional site, portfolio, product page, or cold-prospect demo in this workspace defaults to `vanilla-website`** (pure HTML5 + CSS3 + Vanilla JS inside `<site-slug>/`). Only select framework templates below if the user **explicitly requests** that specific framework/platform.
+
 ## Keyword Matrix
 
 | Keywords | Project Type | Template |
 |----------|--------------|----------|
-| blog, post, article | Blog | astro-static |
-| e-commerce, product, cart, payment | E-commerce | nextjs-saas |
-| dashboard, panel, management | Admin Dashboard | nextjs-fullstack |
+| website, site, landing page, institutional, portfolio, prospect, html, css, js | Static Modular Website (Default) | **vanilla-website** |
+| blog, post, article | Blog / Static Site | vanilla-website (or astro-static if requested) |
+| e-commerce, product, cart, payment | E-commerce | vanilla-website (or nextjs-saas if full-stack requested) |
+| dashboard, panel, management | Admin Dashboard | vanilla-website (or nextjs-fullstack if full-stack requested) |
 | ai, chat, bot, llm, rag, agent app | AI / Chatbot App | nextjs-fullstack (AI SDK / Streaming) |
 | game, 2d, 3d, canvas, phaser, godot | Game Application | game-development skill (via `game-developer`) |
 | api, backend, service, rest | API Service | express-api |
 | python, fastapi, django | Python API | python-fastapi |
 | mobile, android, ios, react native | Mobile App (RN) | react-native-app |
 | flutter, dart | Mobile App (Flutter) | flutter-app |
-| portfolio, personal, cv | Portfolio | nextjs-static |
+| portfolio, personal, cv | Portfolio | vanilla-website |
 | crm, customer, sales | CRM | nextjs-fullstack |
-| saas, subscription, stripe | SaaS | nextjs-saas |
-| landing, promotional, marketing | Landing Page | nextjs-static |
-| docs, documentation | Documentation | astro-static |
+| saas, subscription, stripe | SaaS | vanilla-website (marketing) / nextjs-saas (app) |
+| landing, promotional, marketing | Landing Page | vanilla-website |
+| docs, documentation | Documentation | vanilla-website (or astro-static if requested) |
 | extension, plugin, chrome | Browser Extension | chrome-extension |
 | desktop, electron | Desktop App | electron-desktop |
 | cli, command line, terminal | CLI Tool | cli-tool |

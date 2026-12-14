@@ -3,7 +3,7 @@ name: design-spec
 description: How to author a DESIGN.md file — the machine-readable design-token + human-rationale format that must exist before any UI is built. YAML front-matter token schema (colors, typography, spacing, rounded, components), type system, token references, and canonical section order.
 when_to_use: "BEFORE writing any UI code (web or mobile). Read when creating or updating a project's DESIGN.md, defining design tokens, or when a UI task needs a design source-of-truth. Pair with frontend-design (web aesthetics) or mobile-design (mobile)."
 allowed-tools: Read, Write, Edit, Glob, Grep
-version: 1.0.0
+version: 1.1.0
 ---
 
 # DESIGN.md Specification
@@ -20,9 +20,9 @@ version: 1.0.0
 
 ## When to produce a DESIGN.md
 
-This is a **hard gate** for UI work (see `.agents/rules/design-rules.md`): before writing components, pages, or styles, a `DESIGN.md` must exist at the project root. If absent, create it first from the brief; if present, read it and conform.
+This is a **hard gate** for UI work (see `.agents/rules/design-rules.md` and `.agents/rules/workspace-sites.md`): before writing HTML, CSS, or JS UI code, a `DESIGN.md` must exist inside the target website folder (`<site-slug>/DESIGN.md`). If absent, create it first from the brief; if present, read it and conform.
 
-The token block converts cleanly to/from `tokens.json`, Figma variables, and Tailwind theme config — so it is the bridge between design intent and code.
+The token block maps cleanly to `<site-slug>/css/tokens.css` (`:root` CSS custom properties) — so it is the direct bridge between design intent and code.
 
 ---
 
@@ -180,6 +180,6 @@ Accessibility-first: high contrast, generous touch targets.
 
 1. Read the brief and infer the design direction (see `frontend-design` / `mobile-design`).
 2. **ALWAYS read [collection.md](collection.md) first** — 70+ real-world DESIGN.md files. Find the 1–2 closest in vibe/industry to the brief, open their `DESIGN.md` on GitHub, and study how they structure tokens. Adapt, never blindly copy.
-3. **Write `DESIGN.md` at the project root** — tokens first, then rationale prose.
+3. **Write `<site-slug>/DESIGN.md` inside the target website folder** — tokens first, then rationale prose (and sync tokens to `<site-slug>/css/tokens.css`).
 4. Build UI strictly against the tokens. Descriptive names in prose must map to token names.
 5. Keep DESIGN.md in sync when the visual language changes — it stays the source of truth.

@@ -1,25 +1,26 @@
 ---
 name: design-rules
-version: 1.0.0
+version: 1.1.0
 priority: P0
 trigger: glob
-globs: "**/*.{tsx,jsx,vue,svelte,css,scss},**/components/**,**/app/**/page.tsx"
+globs: "**/*.{html,css,scss,js,tsx,jsx,vue,svelte},**/css/**,**/js/**,**/components/**,**/app/**/page.tsx"
 ---
 
 # Design Rules (TIER 2) - AG Kit
 
 > Loaded when touching UI files. Design rules live in the specialist agents, NOT here.
 
-## 🛑 GATE: DESIGN.md before any UI code (MANDATORY)
+## 🛑 GATE: `<site-slug>/DESIGN.md` before any UI code (MANDATORY)
 
-Before writing or editing UI (components, pages, styles — web or mobile), a **`DESIGN.md` must exist at the project root**.
+Before writing or editing UI (HTML pages, CSS tokens/styles, JS UI interactions), a **`DESIGN.md` must exist inside the target website's folder (`<site-slug>/DESIGN.md`)**.
 
-1. **Check** for `DESIGN.md` at the project root.
-2. **If missing:** infer the design direction from the brief, then **create `DESIGN.md` first** (tokens + rationale) following the `design-spec` skill. Do not write UI code until it exists.
-3. **If present:** READ it and build strictly against its tokens. Descriptive names in prose map to token names.
-4. **Keep it in sync** when the visual language changes — it is the single source of truth.
+1. **Resolve `<site-slug>/`** first (per `workspace-sites.md`). Never create a shared `DESIGN.md` in the workspace root.
+2. **Check** for `<site-slug>/DESIGN.md`.
+3. **If missing:** infer the design direction from the brief, then **create `<site-slug>/DESIGN.md` first** (tokens + rationale) following the `design-spec` skill. Do not write HTML/CSS/JS UI code until it exists.
+4. **If present:** READ `<site-slug>/DESIGN.md` and build strictly against its tokens. Map YAML tokens to `<site-slug>/css/tokens.css` (`:root` CSS custom properties) and consume them in `<site-slug>/css/styles.css`.
+5. **Keep it in sync** when the visual language changes — it is the single source of truth for that specific website.
 
-> Exception: none for new UI. A genuinely trivial tweak to existing UI (one button color, a spacing nudge) may proceed if a `DESIGN.md` already governs the project. Net-new UI always requires the gate.
+> Exception: none for new websites or new UI sections. A genuinely trivial tweak to an existing website (one button color, a spacing nudge) may proceed if `<site-slug>/DESIGN.md` already governs that website. Net-new UI always requires the gate.
 
 | Need | Read |
 | ---- | ---- |

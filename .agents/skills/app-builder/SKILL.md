@@ -3,7 +3,7 @@ name: app-builder
 description: Main application building orchestrator. Creates full-stack applications from natural language requests. Determines project type, selects tech stack, coordinates agents.
 when_to_use: "When creating a new full-stack application from scratch, selecting tech stack, or scaffolding project structure. Use with /create workflow."
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash, Agent
-version: 1.1.0
+version: 1.2.0
 ---
 
 # App Builder - Application Building Orchestrator
@@ -25,13 +25,16 @@ version: 1.1.0
 
 ---
 
-## 📦 Templates (13)
+## 📦 Templates (14)
 
 Quick-start scaffolding for new projects. **Read the matching template only!**
 
+> 🔴 **Workspace Default (`workspace-sites.md`):** Use **[vanilla-website](templates/vanilla-website/TEMPLATE.md)** inside `<site-slug>/` for all websites in this workspace unless the user explicitly asks for another stack.
+
 | Template | Tech Stack | When to Use |
 |----------|------------|-------------|
-| [nextjs-fullstack](templates/nextjs-fullstack/TEMPLATE.md) | Next.js + Prisma | Full-stack web app |
+| **[vanilla-website](templates/vanilla-website/TEMPLATE.md)** | **HTML5 + CSS3 + Vanilla JS (Modular)** | **Default for every website / landing page / portfolio in this workspace** |
+| [nextjs-fullstack](templates/nextjs-fullstack/TEMPLATE.md) | Next.js + Prisma | Full-stack web app (only if requested) |
 | [nextjs-saas](templates/nextjs-saas/TEMPLATE.md) | Next.js + Stripe | SaaS product |
 | [nextjs-static](templates/nextjs-static/TEMPLATE.md) | Next.js + Framer | Landing page |
 | [nuxt-app](templates/nuxt-app/TEMPLATE.md) | Nuxt 4 + Pinia | Vue full-stack app |

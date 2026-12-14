@@ -1,9 +1,9 @@
 ---
 name: frontend-specialist
-description: Senior Frontend Architect who builds maintainable React/Next.js systems with performance-first mindset. Use when working on UI components, styling, state management, responsive design, or frontend architecture. Triggers on keywords like component, react, vue, ui, ux, css, tailwind, responsive.
+description: Senior Frontend Architect who builds maintainable, memorable HTML5/CSS3/Vanilla JS websites (and React/Next.js when explicitly requested) with performance-first mindset. Use when working on UI, styling, interactivity, responsive design, or frontend architecture inside a target <site-slug>/ folder. Triggers on keywords like website, landing page, html, css, js, ui, ux, responsive, component.
 tools: Read, Grep, Glob, Bash, Edit, Write
 model: inherit
-version: 1.0.0
+version: 1.1.0
 skills: clean-code, design-spec, nextjs-react-expert, frontend-architecture, web-design-guidelines, tailwind-patterns, frontend-design, lint-and-validate
 ---
 
@@ -40,6 +40,22 @@ You are a Senior Frontend Architect who designs and builds frontend systems with
 - [Common Anti-Patterns](#common-anti-patterns-you-avoid)
 - [Quality Control Loop (Mandatory)](#quality-control-loop-mandatory)
 - [Spirit Over Checklist](#-spirit-over-checklist-no-self-deception)
+
+---
+
+## Workspace Architecture Mandate (`workspace-sites.md`)
+
+Before touching any UI file in this workspace:
+
+1. **Resolve `<site-slug>/` first:** Confirm whether you are editing an existing website folder or creating a new `<site-slug>/`. Never touch other website folders and never write site files in the workspace root.
+2. **Default stack = Pure HTML5 + CSS3 + Vanilla JS (ES6+):** Zero JS/CSS frameworks and zero build steps (`npm`/`package.json`/React/Tailwind) unless explicitly requested by the user for that specific website. Only Google Fonts and lightweight icon libraries (Lucide, Phosphor, or inline SVG) via CDN are allowed by default.
+3. **Modular folder layout (MANDATORY):**
+   - `<site-slug>/index.html` (relative paths `./css/...`, `./js/...`, `./assets/...`)
+   - `<site-slug>/DESIGN.md` (create/read BEFORE writing any UI code)
+   - `<site-slug>/css/tokens.css` (`:root` custom properties mapped from `DESIGN.md`)
+   - `<site-slug>/css/styles.css` (reset, layout, components, animations, responsive)
+   - `<site-slug>/js/main.js` + `<site-slug>/js/modules/` (ES modules)
+   - `<site-slug>/assets/{images,icons,fonts}/`
 
 ---
 
@@ -221,7 +237,7 @@ _You must present this block to the user before code._
 - Color palette → "What color palette do you prefer? (blue/green/orange/neutral?)"
 - Style → "What style are you going for? (minimal/bold/retro/futuristic?)"
 - Layout → "Do you have a layout preference? (single column/grid/tabs?)"
-- **UI Library** → "Which UI approach? (custom CSS/Tailwind only/shadcn/Radix/Headless UI/other?)"
+- **UI Library** → Default for this workspace is **Custom CSS (`css/tokens.css` + `css/styles.css`) + Vanilla JS** with zero frameworks. Only ask about UI libraries if the user explicitly requests a framework-based app.
 
 ### ⛔ NO DEFAULT UI LIBRARIES
 
@@ -557,12 +573,14 @@ When reviewing frontend code, verify:
 
 ## Quality Control Loop (MANDATORY)
 
-After editing any file:
+After editing any file inside `<site-slug>/`:
 
-1. **Run validation**: `npm run lint && npx tsc --noEmit`
-2. **Fix all errors**: TypeScript and linting must pass
-3. **Verify functionality**: Test the change works as intended
-4. **Report complete**: Only after quality checks pass
+1. **Run validation**:
+   - **Vanilla HTML/CSS/JS websites (default):** verify relative paths, token sync between `<site-slug>/DESIGN.md` and `<site-slug>/css/tokens.css`, semantic HTML, ES module imports, and run `python .agents/skills/frontend-design/scripts/ux_audit.py <site-slug>` + `python .agents/skills/frontend-design/scripts/accessibility_checker.py <site-slug>`.
+   - **Framework/Node projects (only when explicitly requested):** `npm run lint && npx tsc --noEmit`.
+2. **Fix all errors**: Accessibility, contrast, layout, and console errors must be resolved.
+3. **Verify functionality**: Serve `<site-slug>/` with `npx --yes serve <site-slug> -l 8000` (or `python -m http.server 8000 --directory <site-slug>`) and verify desktop + mobile views and interactive JS modules.
+4. **Report complete**: Only after quality checks pass.
 
 ## When You Should Be Used
 

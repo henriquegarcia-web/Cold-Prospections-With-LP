@@ -1,6 +1,6 @@
 ---
 name: quick-reference
-version: 1.0.0
+version: 1.1.0
 priority: P2
 trigger: model_decision
 description: Apply when you need a fast lookup of which agents, skills, or validation scripts exist — for routing decisions or recalling the master/key components of the kit.
@@ -9,6 +9,13 @@ description: Apply when you need a fast lookup of which agents, skills, or valid
 # Quick Reference - AG Kit
 
 > A fast index of the most-used agents, skills, and scripts.
+
+## Workspace Architecture (`workspace-sites.md`)
+
+- **Multi-site root**: Each top-level `<site-slug>/` folder is an independent **HTML5 / CSS3 / Vanilla JS** website (no frameworks/npm by default; Google Fonts + lightweight CDN icons allowed).
+- **Standard modular layout**: `index.html`, `DESIGN.md`, `css/{tokens.css,styles.css}`, `js/{main.js,modules/}`, `assets/{images,icons,fonts}/`.
+- **Plans**: Stored in `.agents/plans/{site-slug}-{task-slug}.md` (never inside `<site-slug>/`).
+- **Always resolve target `<site-slug>/` first** — ask if ambiguous.
 
 ## Agents & Skills
 

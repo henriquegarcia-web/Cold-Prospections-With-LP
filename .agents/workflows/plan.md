@@ -1,7 +1,7 @@
 ---
 name: plan
 description: Create project plan using project-planner agent. No code writing - only plan file generation.
-version: 1.0.0
+version: 1.1.0
 requires_agents: project-planner
 requires_skills: plan-writing, architecture
 artifact_outputs: implementation-plan
@@ -30,18 +30,18 @@ Use the `project-planner` agent with this context:
 CONTEXT:
 - User Request: $ARGUMENTS
 - Mode: PLANNING ONLY (no code)
-- Output: {task-slug}.md in project root (dynamic naming)
+- Target Site: Resolve existing or new `<site-slug>/` first (per `workspace-sites.md`)
+- Output: `.agents/plans/{site-slug}-{task-slug}.md` (outside site folders)
 
 NAMING RULES:
-1. Extract 2-3 key words from request
+1. Prefix with `<site-slug>` + 2-3 key words from request
 2. Lowercase, hyphen-separated
-3. Max 30 characters
-4. Example: "e-commerce cart" → ecommerce-cart.md
+3. Example: "landing page for clinica-aurora" → `.agents/plans/clinica-aurora-landing.md`
 
 RULES:
 1. Follow project-planner.md Phase -1 (Context Check)
-2. Follow project-planner.md Phase 0 (Socratic Gate)
-3. Create {slug}.md with task breakdown
+2. Follow project-planner.md Phase 0 (Target Website Resolution + Socratic Gate)
+3. Create `.agents/plans/{site-slug}-{task-slug}.md` with task breakdown
 4. DO NOT write any code files
 5. REPORT the exact file name created
 ```
@@ -52,7 +52,7 @@ RULES:
 
 | Deliverable | Location |
 |-------------|----------|
-| Project Plan | `{task-slug}.md` in project root |
+| Project Plan | `.agents/plans/{site-slug}-{task-slug}.md` |
 | Task Breakdown | Inside plan file |
 | Agent Assignments | Inside plan file |
 | Verification Checklist | Phase X in plan file |

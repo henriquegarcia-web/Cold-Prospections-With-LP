@@ -1,10 +1,32 @@
 # Project Scaffolding
 
-> Directory structure and core files for new projects.
+> Directory structure and core files for new websites in this workspace.
 
 ---
 
-## Next.js Full-Stack Structure (Next.js 16 Optimized)
+## Workspace Default: Modular Vanilla Website Structure (`<site-slug>/`)
+
+```plaintext
+<site-slug>/
+├── index.html                      # Entry page (relative paths only)
+├── DESIGN.md                       # Visual design tokens & rationale (MANDATORY before UI)
+├── css/
+│   ├── tokens.css                  # CSS custom properties (:root) synced with DESIGN.md
+│   └── styles.css                  # Base, layout, components, animations, responsive styles
+├── js/
+│   ├── main.js                     # Entry point initializing modules
+│   └── modules/                    # Focused ES modules (navigation, reveal, forms, etc.)
+└── assets/
+    ├── images/                     # Optimized images
+    ├── icons/                      # Custom SVG icons & favicon
+    └── fonts/                      # Optional local fonts
+```
+
+> Plans live outside the website folder at `.agents/plans/<site-slug>-<task-slug>.md` so every `<site-slug>/` stays clean and deploy-ready.
+
+---
+
+## Alternative: Next.js Full-Stack Structure (Only When Explicitly Requested)
 
 ```
 project-name/

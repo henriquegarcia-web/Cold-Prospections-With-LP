@@ -1,8 +1,25 @@
-# Tech Stack Selection (2026)
+# Tech Stack Selection (Workspace Default)
 
-> Default and alternative technology choices for web applications.
+> Default and alternative technology choices for this multi-website workspace.
 
-## Default Stack (Web App - 2026)
+## Workspace Default Stack (All Websites — MANDATORY unless overridden)
+
+```yaml
+Website:
+  location: "<workspace-root>/<site-slug>/"
+  markup: Semantic HTML5
+  styling: Native CSS3 (css/tokens.css + css/styles.css)
+  scripting: Vanilla JavaScript ES6+ (js/main.js + js/modules/)
+  external_cdn: Google Fonts + lightweight icon libraries (optional)
+  build_step: None (zero npm / zero bundler / deploy-ready static folder)
+  design_spec: "<site-slug>/DESIGN.md"
+```
+
+> 🔴 Do NOT introduce React, Next.js, Vue, Svelte, Tailwind, TypeScript, or `package.json` unless the user explicitly asks for them for a specific project.
+
+---
+
+## Alternative Full-Stack Option (Only When Explicitly Requested)
 
 ```yaml
 Frontend:

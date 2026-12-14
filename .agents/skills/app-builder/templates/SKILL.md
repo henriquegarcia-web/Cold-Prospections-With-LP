@@ -1,6 +1,6 @@
 ---
 name: templates
-description: Project scaffolding templates for new applications. Use when creating new projects from scratch. Contains 13 templates for various tech stacks.
+description: Project scaffolding templates for new applications. Use when creating new projects from scratch. Contains 14 templates (vanilla-website is the workspace default).
 allowed-tools: Read, Glob, Grep
 ---
 
@@ -12,11 +12,12 @@ allowed-tools: Read, Glob, Grep
 
 ## 🎯 Selective Reading Rule
 
-**Read ONLY the template matching user's project type!**
+**Read ONLY the template matching user's project type!** (Default for this workspace: **[vanilla-website](vanilla-website/TEMPLATE.md)**.)
 
 | Template | Tech Stack | When to Use |
 |----------|------------|-------------|
-| [nextjs-fullstack](nextjs-fullstack/TEMPLATE.md) | Next.js + Prisma | Full-stack web app |
+| **[vanilla-website](vanilla-website/TEMPLATE.md)** | **HTML5 + CSS3 + Vanilla JS (Modular)** | **Workspace default for all websites** |
+| [nextjs-fullstack](nextjs-fullstack/TEMPLATE.md) | Next.js + Prisma | Full-stack web app (only if requested) |
 | [nextjs-saas](nextjs-saas/TEMPLATE.md) | Next.js + Stripe | SaaS product |
 | [nextjs-static](nextjs-static/TEMPLATE.md) | Next.js + Framer | Landing page |
 | [nuxt-app](nuxt-app/TEMPLATE.md) | Nuxt 4 + Pinia | Vue full-stack app |

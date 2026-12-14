@@ -1,7 +1,7 @@
 ---
 name: preview
 description: Preview server start, stop, and status check. Local development server management.
-version: 1.0.0
+version: 1.1.0
 requires_agents: frontend-specialist
 requires_skills: verify-changes
 artifact_outputs: preview-status, runtime-findings
@@ -75,6 +75,18 @@ Which one? (default: 1)
 ---
 
 ## Technical
+
+### Static HTML/CSS/JS Websites (Workspace Default)
+
+Resolve `<site-slug>/` first (per `workspace-sites.md`), then serve that folder directly so ES modules (`type="module"`) and relative assets load cleanly:
+
+```powershell
+npx --yes serve <site-slug> -l 8000
+# Alternative (if Python is installed):
+python -m http.server 8000 --directory <site-slug>
+```
+
+### Node.js Projects (Only When Explicitly Used)
 
 Auto preview uses `auto_preview.py` script:
 

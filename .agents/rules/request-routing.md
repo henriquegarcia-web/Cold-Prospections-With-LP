@@ -1,6 +1,6 @@
 ---
 name: request-routing
-version: 1.0.0
+version: 1.1.0
 priority: P0
 trigger: always_on
 ---
@@ -8,6 +8,17 @@ trigger: always_on
 # Request Routing - AG Kit
 
 > Always-active. Classify every request, then auto-route to the best specialist agent(s) before responding.
+
+---
+
+## 🎯 TARGET WEBSITE RESOLUTION (STEP 0 - MANDATORY)
+
+**Before classifying or acting on ANY workspace/website request, follow `workspace-sites.md`:**
+
+1. List top-level website folders in the workspace root (excluding `.agents`, `.git`, etc.).
+2. Determine if the request targets an **existing `<site-slug>/`** or creates a **new `<site-slug>/`**.
+3. If unclear or unspecified → **STOP and ASK the user** which existing site to edit or whether to create a new website folder.
+4. Scope ALL reads, plans, edits, `DESIGN.md`, and previews strictly to the confirmed `<site-slug>/`.
 
 ---
 
@@ -19,13 +30,13 @@ trigger: always_on
 | ---------------- | ------------------------------------------ | ------------------------------ | --------------------------- |
 | **QUESTION**     | "what is", "how does", "explain"           | TIER 0 only                    | Text Response               |
 | **SURVEY/INTEL** | "analyze", "list files", "overview"        | TIER 0 + Explorer              | Session Intel (No File)     |
-| **SIMPLE CODE**  | "fix", "add", "change" (single file)       | TIER 0 + TIER 1 (lite)         | Inline Edit                 |
-| **COMPLEX CODE** | "build", "create", "implement", "refactor" | TIER 0 + TIER 1 (full) + Agent | **{task-slug}.md Required** |
-| **NEW APP**      | "new app", "from scratch", "build me a/an", multi-page | `project-planner` (loads `app-builder`) → `orchestrator` | **{task-slug}.md + app-builder** |
-| **DESIGN/UI**    | "design", "UI", "page", "dashboard"        | TIER 0 + TIER 1 + Agent        | **{task-slug}.md Required** |
+| **SIMPLE CODE**  | "fix", "add", "change" (single file)       | TIER 0 + TIER 1 (lite)         | Inline Edit in `<site-slug>/` |
+| **COMPLEX CODE** | "build", "create", "implement", "refactor" | TIER 0 + TIER 1 (full) + Agent | **`.agents/plans/{site-slug}-{task-slug}.md` Required** |
+| **NEW WEBSITE**  | "new site", "landing page", "from scratch", "build me a/an" | `project-planner` (loads `app-builder` `vanilla-website`) → `frontend-specialist` | **`.agents/plans/{site-slug}-{task-slug}.md` + `<site-slug>/DESIGN.md` + modular HTML/CSS/JS** |
+| **DESIGN/UI**    | "design", "UI", "page", "section"          | TIER 0 + TIER 1 + Agent        | **`<site-slug>/DESIGN.md` + `.agents/plans/{site-slug}-{task-slug}.md`** |
 | **SLASH CMD**    | /create, /orchestrate, /debug              | Command-specific flow          | Variable                    |
 
-> 🔴 **NEW APP / scaffold from scratch:** route through `project-planner` or `orchestrator` (both load `app-builder`), NOT a lone specialist like `frontend-specialist`. A specialist alone has no project-detection, tech-stack selection, or template knowledge — `app-builder` does. Or run `/create`.
+> 🔴 **NEW WEBSITE / scaffold from scratch:** route through `project-planner` or `orchestrator` (loading `app-builder` with the `vanilla-website` template) + `frontend-specialist`. Create a new `<site-slug>/` folder following the modular HTML/CSS/JS structure in `workspace-sites.md`. Or run `/create`.
 
 ---
 
@@ -88,7 +99,7 @@ When auto-applying an agent, inform the user:
 | **ask**  | -                 | Focus on understanding. Ask questions.       |
 | **edit** | `orchestrator`    | Execute. Check `{task-slug}.md` first.       |
 
-> 🔴 **Edit mode:** If multi-file or structural change → Offer to create `{task-slug}.md`. For single-file fixes → Proceed directly.
+> 🔴 **Edit mode:** If multi-file or structural change → Offer to create `.agents/plans/{site-slug}-{task-slug}.md`. For single-file fixes → Proceed directly inside `<site-slug>/`.
 > Full Plan Mode (4-Phase) protocol lives in `code-rules.md`.
 
 ---
